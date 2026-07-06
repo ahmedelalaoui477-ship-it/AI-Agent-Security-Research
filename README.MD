@@ -121,7 +121,6 @@ The first research phase focuses on **OWASP LLM05 – Improper Output Handling**
 ## Responsible Research
 
 This repository is intended for defensive security research, education, and secure AI engineering. All experiments are conducted in controlled environments to improve the security of AI systems.
-
 ---
 
 ## License
