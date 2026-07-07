@@ -1,0 +1,5 @@
+pandas
+python-dotenv
+openai
+google-genai
+groq
