@@ -14,7 +14,7 @@ Each phase focuses on a single AI Agent attack surface. A phase is considered co
 
 ## Objective
 
-Study how untrusted user-controlled data can influence LLM-generated Python code and lead to unsafe code execution.
+Evaluates how untrusted LLM-generated outputs can be safely processed before crossing execution or persistence boundaries. The focus is OWASP LLM05: Improper Output Handling.
 
 ## Research Goals
 
