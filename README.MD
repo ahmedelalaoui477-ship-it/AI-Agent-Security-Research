@@ -144,29 +144,33 @@ Document
 
 ```mermaid
 flowchart TD
-    ROOT["ai-agent-security-platform/"]
-    ROOT --> DOCS["📄 README.md<br/>ARCHITECTURE.md<br/>ROADMAP.md<br/>ATTACK_SURFACES.md<br/>MITIGATIONS.md<br/>CHANGELOG.md"]
-    ROOT --> WF["workflow/"]
-    ROOT --> SBX["sandbox/"]
-    ROOT --> RES["research/"]
-    ROOT --> UP["uploads/"]
+    ROOT["AI-Agent-Security-Research/"]
 
+    ROOT --> M1["main.py<br/><small>entry point / orchestrator</small>"]
+    ROOT --> M2["config.py<br/><small>settings & constants</small>"]
+    ROOT --> M3["llm.py<br/><small>LLM provider interface</small>"]
+
+    ROOT --> DOCS["📄 Docs<br/>README.md · ARCHITECTURE.md<br/>ROADMAP.md · LICENSE<br/>.env.example · .gitignore"]
+
+    ROOT --> WF["workflow/"]
     WF --> W1["parser.py<br/><small>file → metadata</small>"]
     WF --> W2["generator.py<br/><small>LLM codegen</small>"]
-    WF --> W3["validator.py<br/><small>AST allowlist</small>"]
+    WF --> W3["validator.py<br/><small>AST allowlist filter</small>"]
     WF --> W4["executor.py<br/><small>sandbox invocation</small>"]
-    WF --> W5["router.py<br/><small>intent routing</small>"]
-    WF --> W6["knowledge_base.py<br/><small>RAG store/query</small>"]
 
-    SBX --> SB1["Dockerfile.sandbox"]
-    SBX --> SB2["seccomp-profile.json"]
+    ROOT --> SBX["sandbox/"]
+    SBX --> SB1["Dockerfile<br/><small>isolated execution image</small>"]
 
-    RES --> R1["phase1_output_handling/<br/><small>experiments + writeups</small>"]
-    RES --> R2["phase2_rag_poisoning/<br/><small>planned</small>"]
+    ROOT --> PR["prompts/"]
+    PR --> P1["system prompts<br/><small>per-component prompt templates</small>"]
+
+    ROOT --> PV["providers/"]
+    PV --> PV1["LLM provider adapters<br/><small>Groq / Gemini / OpenRouter</small>"]
 
     style WF fill:#1f2e3a
     style SBX fill:#1f3a24
-    style RES fill:#3a3520
+    style PR fill:#3a3520
+    style PV fill:#2a1f3a
 ```
 ---
 
