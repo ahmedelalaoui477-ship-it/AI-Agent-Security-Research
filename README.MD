@@ -167,12 +167,19 @@ flowchart TD
     ROOT --> PV["providers/"]
     PV --> PV1["LLM provider adapters<br/><small>Groq / Gemini / OpenRouter</small>"]
 
+    ROOT --> RES["research/"]
+    RES --> R1["ATTACK_SURFACES.md<br/><small>vulnerability catalog</small>"]
+    RES --> R2["ATTACKS.md<br/><small>exploit chains & reasoning</small>"]
+    RES --> R3["MITIGATIONS.md<br/><small>controls & verification</small>"]
+    RES --> R4["findings_and_takeaways.md<br/><small>planned</small>"]
+
     style WF fill:#1f2e3a
     style SBX fill:#1f3a24
     style PR fill:#3a3520
     style PV fill:#2a1f3a
+    style RES fill:#2a3a1f
 ```
----
+-----
 
 ## Project Principles
 
