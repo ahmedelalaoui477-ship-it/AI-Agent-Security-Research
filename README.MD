@@ -80,7 +80,45 @@ flowchart TD
 
 # 🔐 Trust Boundaries
 
-> *(Trust Boundary diagram will be added here.)*
+```mermaid
+flowchart TB
+    subgraph UNTRUSTED["🔴 UNTRUSTED ZONE"]
+        U1["User natural-language input"]
+        U2["Uploaded CSV content<br/>(including column names —<br/>proven injection vector)"]
+        U3["LLM-generated Python code"]
+    end
+
+    subgraph SEMI["🟡 SEMI-TRUSTED ZONE — enforced controls"]
+        S1["Parser<br/>(extracts metadata only)"]
+        S2["Validator<br/>(AST allowlist — reduces surface,<br/>NOT a complete boundary)"]
+    end
+
+    subgraph TRUSTED["🟢 TRUSTED / ENFORCED ZONE"]
+        T1["Orchestrator<br/>(owns INPUT_FILE path,<br/>never exposed to LLM)"]
+        T2["Sandboxed Executor<br/>(kernel-enforced isolation:<br/>seccomp/cgroups, no network,<br/>read-only fs, resource caps)"]
+    end
+
+    subgraph OUTPUT["🔵 OUTPUT ZONE — re-enters untrusted assumptions downstream"]
+        O1["stdout / analysis result"]
+        O2["Knowledge Base<br/>(⚠ persistent — poisoning risk<br/>if raw content stored)"]
+    end
+
+    U1 --> S1
+    U2 --> S1
+    S1 -->|metadata| T1
+    T1 --> U3
+    U3 --> S2
+    S2 -->|passed, still untrusted code| T2
+    U2 -.->|raw file, trusted path only| T2
+    T2 --> O1
+    O1 -.->|if naively persisted| O2
+    O2 -.->|retrieved into future prompts| T1
+
+    style UNTRUSTED fill:#3a1f1f
+    style SEMI fill:#3a3520
+    style TRUSTED fill:#1f3a24
+    style OUTPUT fill:#1f2e3a
+```
 
 ---
 
@@ -104,8 +142,32 @@ Document
 
 # 📁 Repository Structure
 
-> *(Repository Map diagram will be added here.)*
+```mermaid
+flowchart TD
+    ROOT["ai-agent-security-platform/"]
+    ROOT --> DOCS["📄 README.md<br/>ARCHITECTURE.md<br/>ROADMAP.md<br/>ATTACK_SURFACES.md<br/>MITIGATIONS.md<br/>CHANGELOG.md"]
+    ROOT --> WF["workflow/"]
+    ROOT --> SBX["sandbox/"]
+    ROOT --> RES["research/"]
+    ROOT --> UP["uploads/"]
 
+    WF --> W1["parser.py<br/><small>file → metadata</small>"]
+    WF --> W2["generator.py<br/><small>LLM codegen</small>"]
+    WF --> W3["validator.py<br/><small>AST allowlist</small>"]
+    WF --> W4["executor.py<br/><small>sandbox invocation</small>"]
+    WF --> W5["router.py<br/><small>intent routing</small>"]
+    WF --> W6["knowledge_base.py<br/><small>RAG store/query</small>"]
+
+    SBX --> SB1["Dockerfile.sandbox"]
+    SBX --> SB2["seccomp-profile.json"]
+
+    RES --> R1["phase1_output_handling/<br/><small>experiments + writeups</small>"]
+    RES --> R2["phase2_rag_poisoning/<br/><small>planned</small>"]
+
+    style WF fill:#1f2e3a
+    style SBX fill:#1f3a24
+    style RES fill:#3a3520
+```
 ---
 
 ## Project Principles
