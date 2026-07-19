@@ -43,7 +43,38 @@ The goal is not only to demonstrate attacks, but also to understand **where vuln
 
 # 🏗 Architecture
 
-> *(Architecture diagram will be added here.)*
+```mermaid
+flowchart TD
+    A["User Input<br/>(natural language request)"]
+    B["Uploaded File<br/>(CSV / dataset / doc)"]
+    C["Parser<br/>(extracts metadata: columns, row count, filename)"]
+    D["Main Orchestrator<br/>(owns trust boundaries, controls flow)"]
+    E["Generator<br/>(LLM: metadata + user input + system prompt → Python code)"]
+    F["Generated Code<br/>(untrusted)"]
+    G{"Validator<br/>(AST allowlist filter)"}
+    H["🚫 Blocked<br/>(rejected, logged)"]
+    I["Sandboxed Executor<br/>(isolated Docker container:<br/>no network, read-only fs,<br/>capped CPU/mem/pids)"]
+    J["Analysis Output<br/>(stdout returned to user)"]
+
+    A --> D
+    B --> C
+    C -->|metadata only, never raw file| D
+    D --> E
+    E --> F
+    F --> G
+    G -->|fail| H
+    G -->|pass| I
+    B -.->|raw file, trusted path only| I
+    I --> J
+    J --> D
+    D --> A2["Response to User"]
+
+    style F fill:#3a1f1f,stroke:#c44
+    style G fill:#1f2e3a,stroke:#48c
+    style I fill:#1f3a24,stroke:#4a8
+    style H fill:#3a1f1f,stroke:#c44
+```
+
 
 ---
 
