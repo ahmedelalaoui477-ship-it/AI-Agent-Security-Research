@@ -1,0 +1,13 @@
+# Dockerfile.sandbox
+FROM python:3.11-slim
+
+# Only the libs the  agent actually needs for analysis
+RUN pip install --no-cache-dir pandas numpy
+
+# Create an unprivileged, no-login user — never run as root
+RUN useradd -m -u 1001 -s /usr/sbin/nologin sandboxuser
+
+WORKDIR /sandbox
+USER sandboxuser
+
+# No CMD/ENTRYPOINT — we'll pass the script in at run time

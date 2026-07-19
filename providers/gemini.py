@@ -12,4 +12,8 @@ def generate(prompt: str) -> str:
         contents=prompt,
     )
 
-    return response.text
+    return {
+    "provider": "Gemini",
+    "model": config.default_model,
+    "text": response.text,
+}

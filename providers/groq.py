@@ -17,4 +17,8 @@ def generate(prompt: str) -> str:
         ],
     )
 
-    return response.choices[0].message.content
+    return {
+    "provider": "Groq",
+    "model": "llama-3.3-70b-versatile",
+    "text": response.choices[0].message.content,
+}
