@@ -30,10 +30,11 @@ The goal is not only to demonstrate attacks, but also to understand **where vuln
 
 | Phase | Research Area | Status |
 |--------|---------------|--------|
-| Phase 1 | Output Handling | 🚧 In Progress |
+| Phase 1 | Output Handling | Done |
+| Phase 2 | Memory Poisoning | 🚧 In Progress |
 | Phase 2 | RAG Poisoning | ⏳ Planned |
 | Phase 3 | Unsafe Rendering | ⏳ Planned |
-| Phase 4 | Memory Poisoning | ⏳ Planned |
+| Phase 2 | RAG Poisoning | ⏳ Planned |
 | Phase 5 | Tool Calling | ⏳ Planned |
 | Phase 6 | Browser Agents | ⏳ Planned |
 | Phase 7 | Multi-Agent Security | ⏳ Planned |
